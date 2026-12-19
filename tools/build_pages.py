@@ -7,13 +7,13 @@ D=json.load(open(os.path.join(ROOT,'data/books.json'),encoding='utf8'))
 PAYHIP='https://payhip.com/Lahdekirjasto'
 E=html.escape
 def header(cur):
-    items=[('etusivu','Etusivu','/etusivu/')]+[(g['slug'],g['title'],f"/{g['slug']}/") for g in D['genres']]+[('kauppa','Kauppa','/kauppa/')]
+    items=[('etusivu','Etusivu','/etusivu/')]+[(g['slug'],g['title'],f"/{g['slug']}/") for g in D['genres']]+[('kauppa','Suomennos omaksi','/kauppa/')]
     nav=''.join(f'<a href="{u}"{" class=on" if s==cur else ""}>{t}</a>' for s,t,u in items)
     return f'''<header class="site-header"><div class="in"><a class="brand" href="/etusivu/" aria-label="Lähdekirjasto, etusivu"><img src="/assets/img/logo-small.png" alt="Lähdekirjasto"></a>
-<button class="menu-btn" aria-label="Valikko">Valikko</button><nav>{nav}</nav><a class="ext" href="{PAYHIP}" target="_blank" rel="noopener">Payhip &#8599;</a></div></header>'''
+<button class="menu-btn" aria-label="Valikko">Valikko</button><nav>{nav}</nav><a class="ext" href="{PAYHIP}" target="_blank" rel="noopener">Suomennos omaksi &#8599;</a></div></header>'''
 FOOT=f'''<footer class="site-footer"><p>Lähdekirjasto &middot; lahdekirjasto.fi</p>
 <p>Alkuperäisteosten skannaukset: kunkin teoksen lähde on mainittu lukukokemuksen yhteydessä. Hortus Sanitatis: McGill University Library, Rare Books and Special Collections, Internet Archive.</p>
-<p><a href="{PAYHIP}" target="_blank" rel="noopener">Maksulliset kirjat: Payhip-kauppa</a></p></footer>'''
+<p><a href="{PAYHIP}" target="_blank" rel="noopener">Suomennetut alkuperäislähteet omaksi</a></p></footer>'''
 def page(path,title,cur,body,desc):
     h=f'''<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="theme-color" content="#090e0a">
@@ -29,8 +29,8 @@ body=f'''<section class="hero" id="featured"><div class="cv"><img data-f="img" s
 <div><div class="kicker">Menneisyyden lukukokemus</div><h1 data-f="title">{E(feat['title'])}</h1><p class="lead" data-f="blurb">{E(feat['blurb'])}</p>
 <a class="btn" data-f="link" href="{feat['url']}">Koe menneisyys</a></div></section>
 <h2>Genret</h2><div class="grid">{cards}</div>
-<h2>Kauppa</h2><div class="shopbox"><p style="margin-top:0">Maksulliset kirjat ovat saatavilla epub- ja pdf-muodossa Payhip-kaupassa.</p><a class="btn alt" href="/kauppa/">Kauppasivulle</a></div>'''
-page('/etusivu/','Lähdekirjasto: historian lähteet suomeksi','etusivu',body,'Lähdekirjasto: vanhoja lähdeteoksia suomeksi. Menneisyyden lukukokemuksia ja kirjoja kaupassa.')
+<h2>Suomennos omaksi</h2><div class="shopbox"><p style="margin-top:0">Suomennetut alkuperäislähteet ovat saatavilla omaksi epub- ja pdf-muodossa.</p><a class="btn alt" href="/kauppa/">Hanki omaksi</a></div>'''
+page('/etusivu/','Lähdekirjasto: historian lähteet suomeksi','etusivu',body,'Lähdekirjasto: vanhoja lähdeteoksia suomeksi. Menneisyyden lukukokemuksia ja suomennetut alkuperäislähteet omaksi.')
 # genret
 for g in D['genres']:
     bs=[b for b in books if b['genre']==g['slug']]
@@ -40,11 +40,11 @@ for g in D['genres']:
     else: lst='<p class="soon">Ensimmäinen lukukokemus tulossa.</p>'
     body=f'''<h1>{E(g["title"])}</h1><p class="lead">{E(g["blurb"])}</p>
 <h2>Koe menneisyys</h2>{lst}
-<h2>Kaupasta</h2><div class="shopbox"><p style="margin-top:0">Genren maksulliset kirjat (epub ja pdf) löytyvät Payhip-kaupasta.</p><a class="btn" href="{PAYHIP}" target="_blank" rel="noopener">Avaa Payhip-kauppa &#8599;</a> <a class="btn alt" href="/kauppa/">Kauppasivu</a></div>'''
+<h2>Suomennos omaksi</h2><div class="shopbox"><p style="margin-top:0">Genren suomennetut alkuperäislähteet (epub ja pdf) saat omaksi.</p><a class="btn" href="{PAYHIP}" target="_blank" rel="noopener">Hanki alkuperäislähde omaksi &#8599;</a> <a class="btn alt" href="/kauppa/">Kaikki suomennokset</a></div>'''
     page(f'/{g["slug"]}/',f'{g["title"]} | Lähdekirjasto',g['slug'],body,g['blurb'])
 # kauppa
-body=f'''<h1>Kauppa</h1><p class="lead">Maksulliset kirjat myydään Payhip-kaupassa epub- ja pdf-muodossa. Maksu ja lataus tapahtuvat Payhipissä.</p>
-<div class="shopbox"><a class="btn" href="{PAYHIP}" target="_blank" rel="noopener">Avaa Lähdekirjaston Payhip-kauppa &#8599;</a></div>
+body=f'''<h1>Suomennos omaksi</h1><p class="lead">Suomennetut alkuperäislähteet saat omaksi epub- ja pdf-muodossa.</p>
+<div class="shopbox"><a class="btn" href="{PAYHIP}" target="_blank" rel="noopener">Hanki suomennettu alkuperäislähde omaksi &#8599;</a></div>
 <h2>Genreittäin</h2><div class="grid">{cards}</div>'''
-page('/kauppa/','Kauppa | Lähdekirjasto','kauppa',body,'Lähdekirjaston maksulliset kirjat Payhip-kaupassa.')
+page('/kauppa/','Suomennos omaksi | Lähdekirjasto','kauppa',body,'Lähdekirjaston suomennetut alkuperäislähteet omaksi epub- ja pdf-muodossa.')
 print('ok')

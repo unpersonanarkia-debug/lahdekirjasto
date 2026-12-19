@@ -6,4 +6,4 @@ Staattinen sivusto GitHub Pagesille. Ei rakennusvaihetta.
 - `/hortus-sanitatis/osa-1/` ... `osa-5/` lukija, jaettu koodi kansiossa `lukija/` (osasivut: `python3 tools/build_reader_pages.py`)
 - `/etusivu/`, genresivut ja `/kauppa/` generoidaan: `python3 tools/build_pages.py`
 - Kirjat, genret ja kuukauden lukukokemus: `data/books.json` (`featured_from` = päivä, josta alkaen kirja on etusivulla)
-- Kauppa: https://payhip.com/Lahdekirjasto
+- Suomennos omaksi: https://payhip.com/Lahdekirjasto
