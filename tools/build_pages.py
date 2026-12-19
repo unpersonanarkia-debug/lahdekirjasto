@@ -12,7 +12,7 @@ def header(cur):
     return f'''<header class="site-header"><div class="in"><a class="brand" href="/etusivu/" aria-label="Lähdekirjasto, etusivu"><img src="/assets/img/logo-small.png" alt="Lähdekirjasto"></a>
 <button class="menu-btn" aria-label="Valikko">Valikko</button><nav>{nav}</nav><a class="ext" href="{PAYHIP}" target="_blank" rel="noopener">Suomennos omaksi &#8599;</a></div></header>'''
 FOOT=f'''<footer class="site-footer"><p>Lähdekirjasto &middot; lahdekirjasto.fi</p>
-<p>Alkuperäisteosten skannaukset: kunkin teoksen lähde on mainittu lukukokemuksen yhteydessä. Hortus Sanitatis: McGill University Library, Rare Books and Special Collections, Internet Archive.</p>
+<p>Alkuperäisteosten skannaukset: kunkin teoksen lähde on mainittu lukukokemuksen yhteydessä.</p>
 <p><a href="{PAYHIP}" target="_blank" rel="noopener">Suomennetut alkuperäislähteet omaksi</a></p></footer>'''
 def page(path,title,cur,body,desc):
     h=f'''<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
