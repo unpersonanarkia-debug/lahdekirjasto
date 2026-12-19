@@ -26,20 +26,20 @@ feat=sorted([b for b in books if b.get('featured_from')],key=lambda b:b['feature
 # etusivu
 cards=''.join(f'<a class="card" href="/{g["slug"]}/"><b>{E(g["title"])}</b><span>{E(g["blurb"])}</span></a>' for g in D['genres'])
 body=f'''<section class="hero" id="featured"><div class="cv"><img data-f="img" src="{feat['cover']}" alt="Kirjan kansi"></div>
-<div><div class="kicker">Ilmainen lukukokemus</div><h1 data-f="title">{E(feat['title'])}</h1><p class="lead" data-f="blurb">{E(feat['blurb'])}</p>
-<a class="btn" data-f="link" href="{feat['url']}">Avaa kirja</a></div></section>
+<div><div class="kicker">Menneisyyden lukukokemus</div><h1 data-f="title">{E(feat['title'])}</h1><p class="lead" data-f="blurb">{E(feat['blurb'])}</p>
+<a class="btn" data-f="link" href="{feat['url']}">Koe menneisyys</a></div></section>
 <h2>Genret</h2><div class="grid">{cards}</div>
 <h2>Kauppa</h2><div class="shopbox"><p style="margin-top:0">Maksulliset kirjat ovat saatavilla epub- ja pdf-muodossa Payhip-kaupassa.</p><a class="btn alt" href="/kauppa/">Kauppasivulle</a></div>'''
-page('/etusivu/','Lähdekirjasto: historian lähteet suomeksi','etusivu',body,'Lähdekirjasto: vanhoja lähdeteoksia suomeksi. Ilmaisia lukukokemuksia ja kirjoja kaupassa.')
+page('/etusivu/','Lähdekirjasto: historian lähteet suomeksi','etusivu',body,'Lähdekirjasto: vanhoja lähdeteoksia suomeksi. Menneisyyden lukukokemuksia ja kirjoja kaupassa.')
 # genret
 for g in D['genres']:
     bs=[b for b in books if b['genre']==g['slug']]
     if bs:
-        items=''.join(f'<div class="item"><a href="{b["url"]}"><img src="{b["cover"]}" alt=""></a><div><span class="tag">Ilmainen</span><h3><a href="{b["url"]}">{E(b["title"])}</a></h3><p style="margin:.2em 0 0;color:var(--muted)">{E(b["blurb"])}</p></div></div>' for b in bs)
+        items=''.join(f'<div class="item"><a href="{b["url"]}"><img src="{b["cover"]}" alt=""></a><div><span class="tag">Menneisyyden lukukokemus</span><h3><a href="{b["url"]}">{E(b["title"])}</a></h3><p style="margin:.2em 0 0;color:var(--muted)">{E(b["blurb"])}</p></div></div>' for b in bs)
         lst=f'<div class="list">{items}</div>'
     else: lst='<p class="soon">Ensimmäinen lukukokemus tulossa.</p>'
     body=f'''<h1>{E(g["title"])}</h1><p class="lead">{E(g["blurb"])}</p>
-<h2>Ilmaiset lukukokemukset</h2>{lst}
+<h2>Koe menneisyys</h2>{lst}
 <h2>Kaupasta</h2><div class="shopbox"><p style="margin-top:0">Genren maksulliset kirjat (epub ja pdf) löytyvät Payhip-kaupasta.</p><a class="btn" href="{PAYHIP}" target="_blank" rel="noopener">Avaa Payhip-kauppa &#8599;</a> <a class="btn alt" href="/kauppa/">Kauppasivu</a></div>'''
     page(f'/{g["slug"]}/',f'{g["title"]} | Lähdekirjasto',g['slug'],body,g['blurb'])
 # kauppa

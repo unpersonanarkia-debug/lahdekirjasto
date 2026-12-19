@@ -2,7 +2,7 @@
 """Luo Hortus Sanitatis -lukijan osasivut: hortus-sanitatis/osa-N/index.html (jaettu koodi kansiossa lukija/)."""
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OSAT={1:'Yrtit A–E',2:'Yrtit F–P',3:'Yrtit R–Z, lisäykset ja virtsat',4:'Eläimet ja linnut',5:'Kalat, jalokivet ja hakemistot'}
+OSAT={1:'Yrteistä ja kasveista',2:'Yrteistä ja kasveista, jatkuu',3:'Yrteistä ja kasveista, jatkuu · Virtsoista ja niiden lajeista',4:'Eläimistä ja matelijoista · Linnuista ja lentävistä',5:'Kaloista ja uivista · Kivistä ja maan suonissa syntyvistä · Lääketieteellinen hakemisto'}
 DESC='Verkkolukija vuoden 1497 latinankielisen yrttikirjan Hortus Sanitatis (myös Ortus Sanitatis) suomennokselle. Vasemmalla alkuperäisen kirjan skannaus, oikealla suomennos. Sisällysluettelo, haku, tekstin koon säätö.'
 for n,t in OSAT.items():
     opts=''.join(f'<option value="/hortus-sanitatis/osa-{k}/"{" selected" if k==n else ""}>Osa {k}: {v}</option>' for k,v in OSAT.items())
