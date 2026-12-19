@@ -1,0 +1,14 @@
+{
+  "genres": [
+    {"slug":"historia","title":"Historia","blurb":"Kronikat ja alkuperäislähteet menneisyydestä."},
+    {"slug":"mytologia","title":"Mytologia","blurb":"Myytit, uskomukset ja vanhat tarinat lähteistään."},
+    {"slug":"kansanparannus","title":"Kansanparannus","blurb":"Yrttikirjat ja lääkinnän vanhat lähteet."},
+    {"slug":"papyrukset","title":"Papyrukset","blurb":"Muinaisen Egyptin papyrukset ja niiden tekstit."},
+    {"slug":"kiilakirjoitus","title":"Kiilakirjoitus","blurb":"Mesopotamian savitaulut ja kiilakirjoitetut tekstit."}
+  ],
+  "books": [
+    {"slug":"hortus-sanitatis","title":"Terveyden Puutarha (Hortus Sanitatis)","genre":"kansanparannus",
+     "blurb":"Vuoden 1497 latinankielinen yrttikirja suomeksi: alkuperäisen kirjan skannaus ja suomennos vierekkäin.",
+     "cover":"/assets/img/kansi.jpg","url":"/hortus-sanitatis/","featured_from":"2026-12-19"}
+  ]
+}
