@@ -7,7 +7,7 @@ D=json.load(open(os.path.join(ROOT,'data/books.json'),encoding='utf8'))
 PAYHIP='https://payhip.com/Lahdekirjasto'
 E=html.escape
 def header(cur):
-    items=[('etusivu','Etusivu','/etusivu/')]+[(g['slug'],g['title'],f"/{g['slug']}/") for g in D['genres']]+[('kauppa','Suomennos omaksi','/kauppa/')]
+    items=[('etusivu','Etusivu','/etusivu/')]+[(g['slug'],g['title'],f"/{g['slug']}/") for g in D['genres']]
     nav=''.join(f'<a href="{u}"{" class=on" if s==cur else ""}>{t}</a>' for s,t,u in items)
     return f'''<header class="site-header"><div class="in"><a class="brand" href="/etusivu/" aria-label="Lähdekirjasto, etusivu"><img src="/assets/img/logo-small.png" alt="Lähdekirjasto"></a>
 <button class="menu-btn" aria-label="Valikko">Valikko</button><nav>{nav}</nav><a class="ext" href="{PAYHIP}" target="_blank" rel="noopener">Suomennos omaksi &#8599;</a></div></header>'''
