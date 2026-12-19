@@ -33,10 +33,10 @@ h2{font-size:1.5em;margin:1.6em 0 .6em;font-variant:small-caps;border-bottom:1px
 .btn:hover{background:var(--gold2);text-decoration:none}
 .btn.alt{background:none;border:1px solid var(--gold);color:var(--gold2)}.btn.alt:hover{background:var(--gold);color:#120d03}
 @media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero .cv{max-width:230px;margin:0 auto}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:10px}
-.card{display:block;padding:20px 18px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--text);min-height:132px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px;margin-top:10px}
+.card{display:block;padding:20px 18px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--text);min-height:132px;min-width:0;overflow:hidden}
 .card:hover{border-color:var(--gold);text-decoration:none;background:#16231a}
-.card b{display:block;color:var(--gold2);font-size:1.25em;font-variant:small-caps;letter-spacing:.05em;margin-bottom:6px}
+.card b{display:block;color:var(--gold2);font-size:1.1em;font-variant:small-caps;letter-spacing:.02em;margin-bottom:6px;overflow-wrap:anywhere}
 .card span{color:var(--muted);font-size:.92em;line-height:1.4}
 .list .item{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
 .list .item img{width:90px;border-radius:2px 4px 4px 2px;box-shadow:3px 0 0 #d8cba9,0 8px 16px #000a}
