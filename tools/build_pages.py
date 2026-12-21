@@ -51,16 +51,5 @@ body=f'''<h1>Suomennos omaksi</h1><p class="lead">Suomennetut alkuperäislähtee
 <h2>Genreittäin</h2><div class="grid">{cards}</div>'''
 page('/kauppa/','Suomennos omaksi | Lähdekirjasto','kauppa',body,'Lähdekirjaston suomennetut alkuperäislähteet omaksi epub- ja pdf-muodossa.')
 
-# Gootit (Historia-valikon alasivu): lukukokemus-näyte, aineisto kansiossa historia/gootit/
-RIGHTS='Suomennos, toimitus ja taitto © 2026 Jukka Uusitalo. All rights reserved. Kaikki oikeudet pidätetään.'
-body=f'''<div id="gootit"><h1>Gootit</h1>
-<p class="lead">Isidore Sevillalainen: Goottien, vandaalien ja suevien kuninkaiden historia. Näyte Berliinin käsikirjoituksen Ms. Phill. 1885 mukaisesta suomennoksesta: kansi, etulehdet, sivut 7–9 alkuperäisen rinnalla sekä takakansi.</p>
-<div class="ctl"><button class="rbtn" id="pv" aria-label="Edellinen">&lsaquo;</button><div class="tabs" id="toc"></div><button class="rbtn" id="nx" aria-label="Seuraava">&rsaquo;</button><button class="rbtn" id="am">A&minus;</button><button class="rbtn" id="ap">A+</button></div>
-<div class="lab" id="lab"></div><div class="spread one" id="rd"></div>
-<section class="buy"><h2>Goottiaiheiset suomennokset</h2>
-<div class="bcard"><img alt="Jordanes: Getica" src="/historia/gootit/img/getica.jpg"><div><b>Jordanes: Getica, kirjallinen ja tutkimuksellinen suomennos</b><a class="go" href="https://payhip.com/b/GnZ8w" target="_blank" rel="noopener">Hae Omasi</a></div></div></section>
-<div class="foot">Alkuperäiset kuvat: Staatsbibliothek zu Berlin, Ms. Phill. 1885, Excerpta chronicorum (PPN832092398), Public Domain Mark 1.0.</div></div>'''
-page('/historia/gootit/','Gootit | Historia | Lähdekirjasto','historia',body,'Isidore Sevillalainen: Goottien, vandaalien ja suevien kuninkaiden historia. Näyte suomennoksesta Berliinin käsikirjoituksen rinnalla.',
- extra_head='<meta name="copyright" content="'+E(RIGHTS)+'"><meta name="rights" content="All rights reserved"><link rel="stylesheet" href="/historia/gootit/reader.css">',
- extra_body='<script src="/historia/gootit/data.js"></script><script src="/historia/gootit/reader.js"></script>',cur_sub='gootit')
+# Gootit-lukija: historia/gootit/ (käsin ylläpidetty, käyttää hortus-sanitatis/lukija/-koodia)
 print('ok')

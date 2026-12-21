@@ -85,7 +85,7 @@ $('pn').onfocus=e=>e.target.select();
 function openP(id){closeP();$(id).classList.add('on')}function closeP(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'))}
 $('bToc').onclick=()=>{const o=$('toc').classList.contains('on');closeP();if(!o)$('toc').classList.add('on')};
 $('bSrch').onclick=()=>{const o=$('srch').classList.contains('on');closeP();if(!o){$('srch').classList.add('on');$('q').focus()}};
-$('toc').innerHTML='<a data-k="kansi">Kansi ja nimiösivu</a>'+(idx('johdanto')>=0?'<a data-k="johdanto">Toimittajan johdanto</a>':'')+TOC.map(t=>`<a data-k="${t.k}"><small>${V[idx(t.k)].label}</small>${t.t}</a>`).join('')+'<a data-k="sanasto">Sanasto</a>';
+$('toc').innerHTML='<a data-k="kansi">Kansi ja nimiösivu</a>'+(idx('johdanto')>=0?'<a data-k="johdanto">Toimittajan johdanto</a>':'')+TOC.map(t=>`<a data-k="${t.k}"><small>${V[idx(t.k)].label}</small>${t.t}</a>`).join('')+(idx('sanasto')>=0?'<a data-k="sanasto">Sanasto</a>':'');
 $('toc').onclick=e=>{const a=e.target.closest('a');if(a){go(idx(a.dataset.k),0);closeP()}};
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const FT=V.map(v=>fold(v.txt));
