@@ -6,19 +6,22 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D=json.load(open(os.path.join(ROOT,'data/books.json'),encoding='utf8'))
 PAYHIP='https://payhip.com/Lahdekirjasto'
 E=html.escape
-def header(cur):
+def header(cur,cur_sub=None):
     items=[('etusivu','Etusivu','/etusivu/')]+[(g['slug'],g['title'],f"/{g['slug']}/") for g in D['genres']]
-    nav=''.join(f'<a href="{u}"{" class=on" if s==cur else ""}>{t}</a>' for s,t,u in items)
+    def sub(s):
+        sb=[b for b in D['books'] if b['genre']==s and b.get('menu')]
+        return '<div class="sub">'+''.join(f'<a href="{b["url"]}"{" class=on" if b["slug"]==cur_sub else ""}>{E(b["menu"])}</a>' for b in sb)+'</div>' if sb else ''
+    nav=''.join(f'<div class="it"><a href="{u}"{" class=on" if s==cur else ""}>{t}</a>{sub(s)}</div>' for s,t,u in items)
     return f'''<header class="site-header"><div class="in"><a class="brand" href="/etusivu/" aria-label="Lähdekirjasto, etusivu"><img src="/assets/img/logo-nav.png" alt="Lähdekirjasto"></a>
 <button class="menu-btn" aria-label="Valikko">Valikko</button><nav>{nav}</nav><a class="ext" href="{PAYHIP}" target="_blank" rel="noopener">Suomennos omaksi &#8599;</a></div></header>'''
 FOOT=f'''<footer class="site-footer"><p>Lähdekirjasto &middot; lahdekirjasto.fi</p>
 <p>Alkuperäisteosten skannaukset: kunkin teoksen lähde on mainittu lukukokemuksen yhteydessä.</p>
 <p><a href="{PAYHIP}" target="_blank" rel="noopener">Suomennetut alkuperäislähteet omaksi</a></p></footer>'''
-def page(path,title,cur,body,desc):
+def page(path,title,cur,body,desc,extra_head='',extra_body='',cur_sub=None):
     h=f'''<!doctype html><html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="theme-color" content="#090e0a">
-<link rel="icon" href="/assets/img/favicon.png"><link rel="stylesheet" href="/assets/css/site.css"></head><body>
-{header(cur)}<main>{body}</main>{FOOT}<script src="/assets/js/site.js"></script></body></html>'''
+<link rel="icon" href="/assets/img/favicon.png"><link rel="stylesheet" href="/assets/css/site.css">{extra_head}</head><body>
+{header(cur,cur_sub)}<main>{body}</main>{FOOT}<script src="/assets/js/site.js"></script>{extra_body}</body></html>'''
     p=os.path.join(ROOT,path.strip('/'),'index.html'); os.makedirs(os.path.dirname(p),exist_ok=True)
     open(p,'w',encoding='utf8').write(h)
 books=D['books']
@@ -47,4 +50,17 @@ body=f'''<h1>Suomennos omaksi</h1><p class="lead">Suomennetut alkuperäislähtee
 <div class="shopbox"><a class="btn" href="{PAYHIP}" target="_blank" rel="noopener">Hanki suomennettu alkuperäislähde omaksi &#8599;</a></div>
 <h2>Genreittäin</h2><div class="grid">{cards}</div>'''
 page('/kauppa/','Suomennos omaksi | Lähdekirjasto','kauppa',body,'Lähdekirjaston suomennetut alkuperäislähteet omaksi epub- ja pdf-muodossa.')
+
+# Gootit (Historia-valikon alasivu): lukukokemus-näyte, aineisto kansiossa historia/gootit/
+RIGHTS='Suomennos, toimitus ja taitto © 2026 Jukka Uusitalo. All rights reserved. Kaikki oikeudet pidätetään.'
+body=f'''<div id="gootit"><h1>Gootit</h1>
+<p class="lead">Isidore Sevillalainen: Goottien, vandaalien ja suevien kuninkaiden historia. Näyte Berliinin käsikirjoituksen Ms. Phill. 1885 mukaisesta suomennoksesta: kansi, etulehdet, sivut 7–9 alkuperäisen rinnalla sekä takakansi.</p>
+<div class="ctl"><button class="rbtn" id="pv" aria-label="Edellinen">&lsaquo;</button><div class="tabs" id="toc"></div><button class="rbtn" id="nx" aria-label="Seuraava">&rsaquo;</button><button class="rbtn" id="am">A&minus;</button><button class="rbtn" id="ap">A+</button></div>
+<div class="lab" id="lab"></div><div class="spread one" id="rd"></div>
+<section class="buy"><h2>Goottiaiheiset suomennokset</h2>
+<div class="bcard"><img alt="Jordanes: Getica" src="/historia/gootit/img/getica.jpg"><div><b>Jordanes: Getica, kirjallinen ja tutkimuksellinen suomennos</b><a class="go" href="https://payhip.com/b/GnZ8w" target="_blank" rel="noopener">Hae Omasi</a></div></div></section>
+<div class="foot">Alkuperäiset kuvat: Staatsbibliothek zu Berlin, Ms. Phill. 1885, Excerpta chronicorum (PPN832092398), Public Domain Mark 1.0.</div></div>'''
+page('/historia/gootit/','Gootit | Historia | Lähdekirjasto','historia',body,'Isidore Sevillalainen: Goottien, vandaalien ja suevien kuninkaiden historia. Näyte suomennoksesta Berliinin käsikirjoituksen rinnalla.',
+ extra_head='<meta name="copyright" content="'+E(RIGHTS)+'"><meta name="rights" content="All rights reserved"><link rel="stylesheet" href="/historia/gootit/reader.css">',
+ extra_body='<script src="/historia/gootit/data.js"></script><script src="/historia/gootit/reader.js"></script>',cur_sub='gootit')
 print('ok')

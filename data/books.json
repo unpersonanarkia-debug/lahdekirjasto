@@ -9,6 +9,9 @@
   "books": [
     {"slug":"hortus-sanitatis","title":"Terveyden Puutarha (Hortus Sanitatis)","genre":"kansanparannus",
      "blurb":"Vuoden 1497 latinankielinen yrttikirja suomeksi: alkuperäisen kirjan skannaus ja suomennos vierekkäin.",
-     "cover":"/assets/img/kansi.jpg","url":"/hortus-sanitatis/","featured_from":"2026-12-19"}
+     "cover":"/assets/img/kansi.jpg","url":"/hortus-sanitatis/","featured_from":"2026-12-19"},
+    {"slug":"gootit","title":"Gootit: Isidore Sevillalainen, Goottien, vandaalien ja suevien kuninkaiden historia","genre":"historia","menu":"Gootit",
+     "blurb":"Berliinin käsikirjoituksen Ms. Phill. 1885 mukainen suomennos: näyte alkuperäisen skannauksen rinnalla.",
+     "cover":"/historia/gootit/img/kansi.jpg","url":"/historia/gootit/"}
   ]
 }

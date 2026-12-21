@@ -47,3 +47,9 @@ h2{font-size:1.5em;margin:1.6em 0 .6em;font-variant:small-caps;border-bottom:1px
 .site-footer{border-top:1px solid var(--line);padding:22px 20px;color:var(--muted);font-size:.85em;text-align:center;line-height:1.5}
 .site-footer p{margin:.2em 0}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.site-header nav .it{position:relative;display:flex;align-items:center}
+.site-header nav .sub{display:none;position:absolute;left:0;top:100%;min-width:150px;background:#0b130e;border:1px solid var(--line);z-index:60;padding:4px 0}
+.site-header nav .it:hover .sub,.site-header nav .it:focus-within .sub{display:block}
+.site-header nav .sub a{display:block;padding:7px 16px;border-bottom:0;white-space:nowrap}
+.site-header nav .sub a.on{color:var(--gold2)}
+@media(max-width:860px){.site-header nav .it{flex-direction:column;align-items:flex-start}.site-header nav .sub{display:block;position:static;border:0;background:none;padding:0 0 0 14px;min-width:0}}
