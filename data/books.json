@@ -1,17 +1,68 @@
 {
-  "genres": [
-    {"slug":"historia","title":"Historia","blurb":"Kronikat ja alkuperäislähteet menneisyydestä."},
-    {"slug":"mytologia","title":"Mytologia","blurb":"Myytit, uskomukset ja vanhat tarinat lähteistään."},
-    {"slug":"kansanparannus","title":"Kansanparannus","blurb":"Yrttikirjat ja lääkinnän vanhat lähteet."},
-    {"slug":"papyrukset","title":"Papyrukset","blurb":"Muinaisen Egyptin papyrukset ja niiden tekstit."},
-    {"slug":"kiilakirjoitus","title":"Nuolenpääkirjoitus","blurb":"Mesopotamian savitaulut ja nuolenpääkirjoitetut tekstit."}
-  ],
-  "books": [
-    {"slug":"hortus-sanitatis","title":"Terveyden Puutarha (Hortus Sanitatis)","genre":"kansanparannus",
-     "blurb":"Vuoden 1497 latinankielinen yrttikirja suomeksi: alkuperäisen kirjan skannaus ja suomennos vierekkäin.",
-     "cover":"/assets/img/kansi.jpg","url":"/hortus-sanitatis/","featured_from":"2026-12-19"},
-    {"slug":"gootit","title":"Gootit: Isidore Sevillalainen, Goottien, vandaalien ja suevien kuninkaiden historia","genre":"historia","menu":"Gootit",
-     "blurb":"Berliinin käsikirjoituksen Ms. Phill. 1885 mukainen suomennos: näyte alkuperäisen skannauksen rinnalla.",
-     "cover":"/historia/gootit/img/kansi.jpg","url":"/historia/gootit/"}
-  ]
+ "genres": [
+  {
+   "slug": "historia",
+   "title": "Historia",
+   "blurb": "Kronikat ja alkuperäislähteet menneisyydestä."
+  },
+  {
+   "slug": "mytologia",
+   "title": "Mytologia",
+   "blurb": "Myytit, uskomukset ja vanhat tarinat lähteistään."
+  },
+  {
+   "slug": "kansanparannus",
+   "title": "Kansanparannus",
+   "blurb": "Yrttikirjat ja lääkinnän vanhat lähteet."
+  },
+  {
+   "slug": "papyrukset",
+   "title": "Papyrukset",
+   "blurb": "Muinaisen Egyptin papyrukset ja niiden tekstit."
+  },
+  {
+   "slug": "kiilakirjoitus",
+   "title": "Nuolenpääkirjoitus",
+   "blurb": "Mesopotamian savitaulut ja nuolenpääkirjoitetut tekstit."
+  }
+ ],
+ "books": [
+  {
+   "slug": "hortus-sanitatis",
+   "title": "Terveyden Puutarha (Hortus Sanitatis)",
+   "genre": "kansanparannus",
+   "blurb": "Vuoden 1497 latinankielinen yrttikirja suomeksi: alkuperäisen kirjan skannaus ja suomennos vierekkäin.",
+   "cover": "/assets/img/kansi.jpg",
+   "url": "/hortus-sanitatis/",
+   "featured_from": "2026-12-19"
+  },
+  {
+   "slug": "gootit",
+   "title": "Gootit",
+   "genre": "historia",
+   "menu": "Gootit",
+   "blurb": "Goottien historian lähteet suomeksi. Isidore Sevillalaisen goottien, vandaalien ja suevien historia alkuperäisen käsikirjoituksen rinnalla ja muut goottialueen kirjat.",
+   "cover": "/historia/gootit/isidore/img/kansi.jpg",
+   "url": "/historia/gootit/"
+  }
+ ],
+ "gootit_books": [
+  {
+   "title": "Goottien, vandaalien ja suevien historia",
+   "author": "Isidore Sevillalainen",
+   "blurb": "Berliinin käsikirjoituksen Ms. Phill. 1885 mukainen suomennos. Näyte on luettavissa tällä sivulla.",
+   "cover": "/historia/gootit/isidore/img/kansi.jpg",
+   "url": "/historia/gootit/isidore/",
+   "label": "Avaa lukija"
+  },
+  {
+   "title": "Getica",
+   "author": "Jordanes",
+   "blurb": "Kirjallinen ja tutkimuksellinen suomennos.",
+   "cover": "/historia/gootit/isidore/img/getica.jpg",
+   "url": "https://payhip.com/b/GnZ8w",
+   "label": "Hae Omasi",
+   "ext": true
+  }
+ ]
 }
