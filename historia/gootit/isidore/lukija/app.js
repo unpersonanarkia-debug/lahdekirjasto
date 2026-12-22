@@ -1,6 +1,6 @@
 const V=BOOK.views,TOC=BOOK.toc,$=id=>document.getElementById(id);
 const sp=$('spread'),L=$('L'),R=$('R'),frame=$('frame'),flow=$('flow'),scan=$('scan'),folio=$('folio');
-let vi=0,sub=0,fs=+localStorage.getItem('fs')||22,fsBase=fs,narrow=false,PW=600,PH=830,PAD=44,np=1,busy=0,GAP=0,COLS=1;
+let vi=0,sub=0,fs=+localStorage.getItem('fs')||20,fsBase=fs,narrow=false,PW=600,PH=830,PAD=44,np=1,busy=0,GAP=0,COLS=1;
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,rm?0:ms));
 const idx=k=>V.findIndex(v=>v.key===k);
