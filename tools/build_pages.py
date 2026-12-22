@@ -55,10 +55,10 @@ page('/kauppa/','Suomennos omaksi | Lähdekirjasto','kauppa',body,'Lähdekirjast
 # Gootit: alueen keskussivu (lukijanäyte upotettuna + alueen kirjat). Lukija: historia/gootit/isidore/ (käsin ylläpidetty)
 gb=D.get('gootit_books',[])
 items=''.join(f'<div class="item"><a href="{b["url"]}"{" target=_blank rel=noopener" if b.get("ext") else ""}><img src="{b["cover"]}" alt=""></a><div><h3><a href="{b["url"]}"{" target=_blank rel=noopener" if b.get("ext") else ""}>{E(b["author"])}: {E(b["title"])}</a></h3><p style="margin:.2em 0 .5em;color:var(--muted)">{E(b["blurb"])}</p><a class="btn alt" style="margin-top:4px" href="{b["url"]}"{" target=_blank rel=noopener" if b.get("ext") else ""}>{E(b["label"])}</a></div></div>' for b in gb)
-body=f'''<h1>Gootit</h1><p class="lead">Goottien historian lähteet suomeksi. Alla näyte Isidore Sevillalaisen goottien, vandaalien ja suevien historian suomennoksesta Berliinin käsikirjoituksen rinnalla.</p>
-<iframe class="reader-frame" src="/historia/gootit/isidore/" title="Isidore Sevillalainen: lukija" loading="lazy" allowfullscreen></iframe>
+body=f'''<h1>Gootit</h1><p class="lead">Goottien historian lähteet suomeksi. Alla näyte Isidorus Sevillalaisen goottien, vandaalien ja suevien historian suomennoksesta Berliinin käsikirjoituksen rinnalla.</p>
+<iframe class="reader-frame" src="/historia/gootit/isidore/" title="Isidorus Sevillalainen: lukija" loading="lazy" allowfullscreen></iframe>
 <p style="text-align:right;margin:.4em 0 0"><a href="/historia/gootit/isidore/">Avaa lukija koko ruudulle &#8599;</a></p>
 <h2>Goottialueen kirjat</h2><div class="list">{items}</div>
 <p class="soon">Lisää goottialueen lähteitä tulossa.</p>'''
-page('/historia/gootit/','Gootit | Historia | Lähdekirjasto','historia',body,'Goottien historian lähteet suomeksi: Isidore Sevillalainen ja muut goottialueen kirjat.',cur_sub='gootit')
+page('/historia/gootit/','Gootit | Historia | Lähdekirjasto','historia',body,'Goottien historian lähteet suomeksi: Isidorus Sevillalainen ja muut goottialueen kirjat.',cur_sub='gootit')
 print('ok')

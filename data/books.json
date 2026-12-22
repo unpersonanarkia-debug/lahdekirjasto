@@ -41,7 +41,7 @@
    "title": "Gootit",
    "genre": "historia",
    "menu": "Gootit",
-   "blurb": "Goottien historian lähteet suomeksi. Isidore Sevillalaisen goottien, vandaalien ja suevien historia alkuperäisen käsikirjoituksen rinnalla ja muut goottialueen kirjat.",
+   "blurb": "Goottien historian lähteet suomeksi. Isidorus Sevillalaisen goottien, vandaalien ja suevien historia alkuperäisen käsikirjoituksen rinnalla ja muut goottialueen kirjat.",
    "cover": "/historia/gootit/isidore/img/kansi.jpg",
    "url": "/historia/gootit/"
   }
@@ -49,7 +49,7 @@
  "gootit_books": [
   {
    "title": "Goottien, vandaalien ja suevien historia",
-   "author": "Isidore Sevillalainen",
+   "author": "Isidorus Sevillalainen",
    "blurb": "Berliinin käsikirjoituksen Ms. Phill. 1885 mukainen suomennos. Näyte on luettavissa tällä sivulla.",
    "cover": "/historia/gootit/isidore/img/kansi.jpg",
    "url": "/historia/gootit/isidore/",
