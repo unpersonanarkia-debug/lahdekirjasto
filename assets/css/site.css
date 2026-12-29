@@ -54,3 +54,6 @@ h2{font-size:1.5em;margin:1.6em 0 .6em;font-variant:small-caps;border-bottom:1px
 .site-header nav .sub a.on{color:var(--gold2)}
 @media(max-width:860px){.site-header nav .it{flex-direction:column;align-items:flex-start}.site-header nav .sub{display:block;position:static;border:0;background:none;padding:0 0 0 14px;min-width:0}}
 .reader-frame{display:block;width:100%;height:min(86vh,940px);min-height:520px;border:1px solid var(--line);border-radius:5px;background:#241d16}
+
+.list .item.shop{grid-template-columns:170px 1fr;align-items:start}.list .item.shop img{width:170px}@media(max-width:560px){.list .item.shop{grid-template-columns:96px minmax(0,1fr);gap:14px}.list .item.shop img{width:96px}.list .item.shop h3{font-size:1.05em;overflow-wrap:anywhere;hyphens:auto}}
+.list .item.shop>div{min-width:0}

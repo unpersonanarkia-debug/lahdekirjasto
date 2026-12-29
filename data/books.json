@@ -64,5 +64,15 @@
    "label": "Hae Omasi",
    "ext": true
   }
+ ],
+ "shop_books": [
+  {
+   "genre": "mytologia",
+   "title": "Pakanallisen epäjumalanpalveluksen alkuperä, osa I (George Stanley Faber, 1816). Ensimmäinen suomennos",
+   "blurb": "Ensimmäinen suomennos George Stanley Faberin klassikosta vuodelta 1816. Miksi kansojen myytit muistuttavat toisiaan niin paljon? Faber vertailee jumalia, maailmanmunaa, käärmettä, pyhää vuorta ja Arkkia antiikin lähteistä, Raamatusta ja kansojen perimätiedosta. Täydellinen suomennos alaviitteineen, alkuperäiskuvat, uusi kuvitus ja sisällysluettelo. PDF, EPUB ja kansiaukeama.",
+   "cover": "/mytologia/img/faber-kansi.jpg",
+   "url": "https://payhip.com/b/pN2Ga",
+   "label": "Hae omasi"
+  }
  ]
 }

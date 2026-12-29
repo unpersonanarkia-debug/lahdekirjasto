@@ -35,6 +35,11 @@ body=f'''<section class="hero" id="featured"><div class="cv"><img data-f="img" s
 <h2>Suomennos omaksi</h2><div class="shopbox"><p style="margin-top:0">Suomennetut alkuperäislähteet ovat saatavilla omaksi epub- ja pdf-muodossa.</p><a class="btn alt" href="/kauppa/">Hanki omaksi</a></div>'''
 page('/etusivu/','Lähdekirjasto: historian lähteet suomeksi','etusivu',body,'Lähdekirjasto: vanhoja lähdeteoksia suomeksi. Menneisyyden lukukokemuksia ja suomennetut alkuperäislähteet omaksi.')
 # genret
+def shop(slug):
+    sb=[b for b in D.get('shop_books',[]) if b['genre']==slug]
+    if not sb: return ''
+    it=''.join(f'<div class="item shop"><a href="{b["url"]}" target="_blank" rel="noopener"><img src="{b["cover"]}" alt="Kirjan kansi"></a><div><h3><a href="{b["url"]}" target="_blank" rel="noopener">{E(b["title"])}</a></h3><p style="margin:.2em 0 .5em;color:var(--muted)">{E(b["blurb"])}</p><a class="btn" href="{b["url"]}" target="_blank" rel="noopener">{E(b["label"])} &#8599;</a></div></div>' for b in sb)
+    return f'<h2>Suomennetut kirjat</h2><div class="list">{it}</div>'
 for g in D['genres']:
     bs=[b for b in books if b['genre']==g['slug']]
     if bs:
@@ -43,7 +48,7 @@ for g in D['genres']:
     else: lst='<p class="soon">Ensimmäinen lukukokemus tulossa.</p>'
     body=f'''<h1>{E(g["title"])}</h1><p class="lead">{E(g["blurb"])}</p>
 <h2>Koe menneisyys</h2>{lst}
-<h2>Suomennos omaksi</h2><div class="shopbox"><p style="margin-top:0">Genren suomennetut alkuperäislähteet (epub ja pdf) saat omaksi.</p><a class="btn" href="{PAYHIP}" target="_blank" rel="noopener">Hanki alkuperäislähde omaksi &#8599;</a> <a class="btn alt" href="/kauppa/">Kaikki suomennokset</a></div>'''
+{shop(g["slug"])}<h2>Suomennos omaksi</h2><div class="shopbox"><p style="margin-top:0">Genren suomennetut alkuperäislähteet (epub ja pdf) saat omaksi.</p><a class="btn" href="{PAYHIP}" target="_blank" rel="noopener">Hanki alkuperäislähde omaksi &#8599;</a> <a class="btn alt" href="/kauppa/">Kaikki suomennokset</a></div>'''
     page(f'/{g["slug"]}/',f'{g["title"]} | Lähdekirjasto',g['slug'],body,g['blurb'])
 # kauppa
 body=f'''<h1>Suomennos omaksi</h1><p class="lead">Suomennetut alkuperäislähteet saat omaksi epub- ja pdf-muodossa.</p>
